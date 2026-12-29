@@ -1,5 +1,7 @@
 # Backend Salvacell aislado
 
+Para una instalación nueva de producción, consulta [Instalación desde cero](../docs/installation.md). El instalador inicial se ejecuta explícitamente y el servidor no migra al arrancar.
+
 Implementación migrada del checkout original: reglas `http/`, autorización y auditoría, contratos `shared/`, fachadas `app/api/`, adaptador PostgreSQL `db/` y 40 migraciones SQL. Runtime Node/tsx independiente; no depende del frontend ni de node_modules originales.
 
 ## Arranque

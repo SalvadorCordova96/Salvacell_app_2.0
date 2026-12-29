@@ -11,16 +11,21 @@ Este procedimiento crea el esquema y el primer administrador en una base Postgre
 
 ## Preparar PostgreSQL
 
-Con una cuenta administradora de PostgreSQL, crea un rol y una base nuevos. Los siguientes comandos son para una sesión interactiva de `psql` conectada a la base administrativa. `\password` solicita la contraseña sin incluirla en el historial SQL.
+Con una cuenta administradora de PostgreSQL, crea un rol y una base nuevos. Guarda el siguiente bloque en un archivo nuevo llamado `provision.sql`. Ejecútalo con `psql` como archivo y con detención ante el primer error. `\password` solicita la contraseña sin incluirla en el historial SQL.
 
 ```sql
+\set ON_ERROR_STOP on
 CREATE ROLE salvacell_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
 \password salvacell_app
 CREATE DATABASE salvacel OWNER salvacell_app TEMPLATE template0 ENCODING 'UTF8';
 REVOKE CONNECT ON DATABASE salvacel FROM PUBLIC;
 ```
 
-Usa una instancia y un puerto elegidos para esta instalación. Estos comandos fallan si los nombres ya existen. No reutilices una base con datos. Cierra las demás conexiones a la base nueva antes de instalar.
+```powershell
+psql -X --set=ON_ERROR_STOP=on --host=127.0.0.1 --port=55436 --username=postgres --dbname=postgres --file="C:\SalvaCellPrivate\provision.sql"
+```
+
+Sustituye el puerto, la cuenta administrativa y la ruta por los de esta instalación. La detención ante errores impide cambiar una contraseña o permisos si el rol o la base ya existían. Si falla la creación de la base, el rol recién creado puede permanecer y debe revisarse antes de reintentar. Cierra las demás conexiones a la base nueva antes de instalar.
 
 ## Preparar archivos privados
 
