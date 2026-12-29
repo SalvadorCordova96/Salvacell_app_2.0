@@ -1,0 +1,16 @@
+{
+  "name": "@salvacel/openclaw-customer-replies",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plugin dedicado de herramienta única para devolver propuestas de atención a clientes hacia Salvacel sin envío directo ni acceso SQL.",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.10.0",
+    "typebox": ">=0.34.0"
+  }
+}

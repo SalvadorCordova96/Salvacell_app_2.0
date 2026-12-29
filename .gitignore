@@ -23,8 +23,14 @@ frontend/next-env.d.ts
 
 # Runtime data, logs and local databases
 /data/
-/backend/work/
-/openclaw/state*/
+/backend/work/*
+!/backend/work/migration-manifest.json
+/openclaw/state/*
+/openclaw/state.*/
+!/openclaw/state/extensions/
+/openclaw/state/extensions/*
+!/openclaw/state/extensions/salvacel-customer-channel-bridge/
+!/openclaw/state/extensions/salvacel-customer-replies/
 /openclaw/runtime/
 /openclaw/logs/
 *.log
@@ -37,8 +43,10 @@ frontend/next-env.d.ts
 # Local archives and checkpoints
 *.zip
 *.bak
-/frontend/_checkpoints/
-/ops/Start-IsolatedCopy.before-*.ps1
+/frontend/_checkpoints/*
+!/frontend/_checkpoints/customer-messaging-evidence-20261203/
+/frontend/_checkpoints/customer-messaging-evidence-20261203/*
+!/frontend/_checkpoints/customer-messaging-evidence-20261203/preview-whatsapp.cjs
 
 # OS and editor files
 .DS_Store

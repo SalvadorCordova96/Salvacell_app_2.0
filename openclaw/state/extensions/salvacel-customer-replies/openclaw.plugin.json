@@ -1,0 +1,28 @@
+{
+  "id": "salvacel-customer-replies",
+  "name": "Salvacel Customer Replies",
+  "description": "Expone únicamente salvacel_customer_submit_proposal para entregar borradores revisables hacia Salvacel con callback autenticado. Sin herramienta de envío ni acceso a PostgreSQL.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "callbackUrl": {
+        "type": "string",
+        "default": "http://salvacel:8787/api/customer-messaging/agent-results",
+        "description": "Endpoint privado HTTP de Salvacel para recibir propuestas estructuradas."
+      },
+      "callbackTokenFile": {
+        "type": "string",
+        "default": "/run/secrets/salvacel_customer_ai_callback_token",
+        "description": "Ruta del archivo secreto UTF-8 (>= 32 caracteres) para autenticar el callback hacia Salvacel."
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "minimum": 2000,
+        "maximum": 60000,
+        "default": 15000,
+        "description": "Tiempo límite en milisegundos para la llamada HTTP al callback de Salvacel."
+      }
+    }
+  }
+}

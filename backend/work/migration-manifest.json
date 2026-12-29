@@ -1,0 +1,162 @@
+[
+  {
+    "name": "0000_initial-postgres.sql",
+    "sha256": "a66569269961acef932651fbd13b59277ffd2cc8e80c4f2f7b2768033f4285ae"
+  },
+  {
+    "name": "0001_financial_guards.sql",
+    "sha256": "f40916ff6cccf72e71e56f0f4eaa2fc0d341dd2750a22b37bd3d981f51d5b12c"
+  },
+  {
+    "name": "0002_initial_catalogs.sql",
+    "sha256": "8a4082fb989b0aa8e8bcf9662c7747eb0bd09adb6bf7837f48b1e3f98fa8951b"
+  },
+  {
+    "name": "0003_supplier_quote_workflow.sql",
+    "sha256": "f910df9c82d92694a4bfda78da69faedefc896653be2e0cd34fefa1d428b35af"
+  },
+  {
+    "name": "0004_supplier_inbound_review.sql",
+    "sha256": "c2dafecf9c73583b55389f4d723c2c348d695b6adfcf926cfa86d4922b357309"
+  },
+  {
+    "name": "0005_openclaw_supplier_processing.sql",
+    "sha256": "3bc36c9bdcfc0b29986f00399e1afc972b3dfa319f63527ceaaa0f0d5ced48ad"
+  },
+  {
+    "name": "0006_procurement_receiving.sql",
+    "sha256": "f7fb01cc2a61479f66154929e000e0aaaa092e518cdc181804229e9ee61e5f72"
+  },
+  {
+    "name": "0007_cash_control.sql",
+    "sha256": "03eb53d4f0e44aa803aab8251a74b63657edefbef359f8e0f06d0e6e6a30c881"
+  },
+  {
+    "name": "0008_users_roles_photo_evidence.sql",
+    "sha256": "d37f5c6294d4417fca7dcb29417eba6e7cb193a847cda834faa7be44c8558bc4"
+  },
+  {
+    "name": "0009_customer_secondary_phone.sql",
+    "sha256": "451ad4d611b189b5f12c355b2848c9b501f12aa9d7f32a4c1bd6bb1541853fed"
+  },
+  {
+    "name": "0010_private_form_drafts.sql",
+    "sha256": "b2ca805b3fb000b08cb3964632e1e316ea9257d1575bc760dbf1710f7d0819bf"
+  },
+  {
+    "name": "0011_customer_devices.sql",
+    "sha256": "7850e36d3898461d953b1e03fe37664c39eb075d0e0819386d28786fdcd6f740"
+  },
+  {
+    "name": "0012_operator_transcriptions.sql",
+    "sha256": "d572d4f4ba3b4b62e98e8ce174e15fc55df2b6353c8c6b031eab07de14aa69ce"
+  },
+  {
+    "name": "0013_supplier_classification.sql",
+    "sha256": "f9ef47db5b0221235c1182821bb0de11b8bf13c323409d71e902c6a13270ec5f"
+  },
+  {
+    "name": "0014_product_glass_compatibility.sql",
+    "sha256": "2308ea93760c2fe567d564fee4c6a98c7dcfddd14ddbe1105be3d41adca11898"
+  },
+  {
+    "name": "0015_initial_accessory_catalog.sql",
+    "sha256": "f5b4771a0a6f1cfd4adfb7c098bd918cc991074b4b3fe6fa16300e33454187e4"
+  },
+  {
+    "name": "0016_product_suppliers.sql",
+    "sha256": "9aee8fac5fbc92f63ef7ea70dd9d58ecafd5f3d8531a6d435460d168ce1035fc"
+  },
+  {
+    "name": "0017_inventory_idempotency.sql",
+    "sha256": "c2641ec7a901730b216ab7a71dd9b13fbe955e27cb6b8a71506ebb0e61d2f497"
+  },
+  {
+    "name": "0018_worker_leases.sql",
+    "sha256": "ebd86271b133d76737f535d1b74fe69979aea57b3024b42f209de07207f3f0eb"
+  },
+  {
+    "name": "0019_order_lookup_indexes.sql",
+    "sha256": "698025eec4e0dd84b4b14386b339ecfa6000b63aaa8c97e362dd4cb3c207b8bb"
+  },
+  {
+    "name": "0020_customer_history_indexes.sql",
+    "sha256": "f0908e90f7b9feb8d6e5e62f45b8b81b3286305b5053a6168dffbc66540931bd"
+  },
+  {
+    "name": "0021_device_model_catalog.sql",
+    "sha256": "79f6dfc9cae567fcfead03b615282d399a1fd99689f27e8892333088b92be0de"
+  },
+  {
+    "name": "0022_financial_core.sql",
+    "sha256": "8a35605309b02c755911ccfe4561df71428d3a7c7e442ca09885d100a5560556"
+  },
+  {
+    "name": "0023_financial_planning.sql",
+    "sha256": "fec9f58766733e776764a99e5ccd331586b97c793ab48c3522dd70324ddc2987"
+  },
+  {
+    "name": "0024_operational_finance_integration.sql",
+    "sha256": "20a3c801050e35f56192e24e6e3592c2dc891845984197f172da86fd07426702"
+  },
+  {
+    "name": "0025_repair_agreed_price.sql",
+    "sha256": "689625a8184c0607e26fd3de75a9e6d549ccf1936d6037705ce4a805d0423f41"
+  },
+  {
+    "name": "0026_repair_part_cost_provenance.sql",
+    "sha256": "150cc878ade83e9c4ad153f859ce458128e8d7120e0f72bad3dd5042b02bea0c"
+  },
+  {
+    "name": "0027_tijuana_financial_business_dates.sql",
+    "sha256": "c13dc14bb3f957647d54c1bb2498d6c3472c21a6c535a284e1cf1fbcee2942f5"
+  },
+  {
+    "name": "0028_debt_twice_monthly_schedule.sql",
+    "sha256": "fdb3f4519d9698a6424061751d9b95d31d9de189297c22651f8eaff350de916e"
+  },
+  {
+    "name": "0029_debt_every_n_weeks.sql",
+    "sha256": "e724b94c125a7cf2953115950b6cf076aac8db0709156c29145d23f42e2149e0"
+  },
+  {
+    "name": "0030_debt_custom_interval_days.sql",
+    "sha256": "314e0e547ad91e7f632222daa0deafa69153fc420853edab6d018ef7f93e4e66"
+  },
+  {
+    "name": "0031_financial_debt_schedule_changes.sql",
+    "sha256": "28c6b287a91451fd99deb5dfa6d240d5bb5475bcf27c2088866928f57bb87176"
+  },
+  {
+    "name": "0032_debt_interest_method.sql",
+    "sha256": "7a5dff4b87dbe48cbaa96fbc8dc92efd6392ecfda69385d2b0c14124c1d2bed1"
+  },
+  {
+    "name": "0033_financial_movement_metadata.sql",
+    "sha256": "45902808dccfa860249efbf5b0d27c4df725252045084a4eb7f758f9dbb205e9"
+  },
+  {
+    "name": "0034_financial_movement_evidence.sql",
+    "sha256": "de850ae45f43365219e179d07e6f24bdde594e03bf00141d38c5b2149556882b"
+  },
+  {
+    "name": "0035_financial_advance_and_obligation_history.sql",
+    "sha256": "673af50d123229846b1b7020a2c63165d8283cc1cbbfaa78bff4073e63f347dd"
+  },
+  {
+    "name": "0036_financial_distribution_rules.sql",
+    "sha256": "89bb6c91914a9562cb2ddf3c2a6eb379e886e5edf7c3dbb1767a74201d1f61d4"
+  },
+  {
+    "name": "0037_financial_alert_thresholds.sql",
+    "sha256": "41f24b49cfc0904e03006f62ea39daf77bc8dae69e7a2bfc8a4ddb9d8e1a5158"
+  },
+  {
+    "name": "0038_financial_cash_outflows.sql",
+    "sha256": "0abb03f17d61fd6791b0b9da83071b7fe9b9b4943ad70dbf0c6d7fa3b50c9ea5"
+  },
+  {
+    "name": "0039_customer_messaging.sql",
+    "sha256": "d77d47c2e3af11d9df3750e70b9d94b38b043624e1e8bf9ac039e7d08c7c3a1d"
+  }
+]

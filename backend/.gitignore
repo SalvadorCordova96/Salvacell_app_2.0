@@ -1,3 +1,5 @@
 node_modules/
-work/
+!/work/
+/work/*
+!/work/migration-manifest.json
 .env*

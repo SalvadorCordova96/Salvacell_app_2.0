@@ -1,0 +1,61 @@
+{
+  "plugins": {
+    "entries": {
+      "whatsapp": {
+        "enabled": true
+      },
+      "salvacel-customer-channel-bridge": {
+        "enabled": true,
+        "config": {
+          "sendTokenFile": "REPLACE_WITH_PRIVATE_SEND_TOKEN_FILE",
+          "ingressTokenFile": "REPLACE_WITH_PRIVATE_INGRESS_TOKEN_FILE",
+          "salvacelIngressUrl": "http://127.0.0.1:8787/api/customer-messaging/channel/events",
+          "blockAutoReply": true
+        }
+      },
+      "salvacel-customer-replies": {
+        "enabled": true
+      }
+    }
+  },
+  "agents": {
+    "entries": {
+      "salvacel-customer-replies": {
+        "name": "Salva Cell Customer Replies",
+        "workspace": "REPLACE_WITH_PRIVATE_AGENT_WORKSPACE",
+        "tools": {
+          "profile": "minimal",
+          "allow": [
+            "salvacel_customer_submit_proposal"
+          ]
+        }
+      }
+    },
+    "defaults": {
+      "models": {
+        "openai/gpt-6-astra": {},
+        "openai/gpt-6-luna": {}
+      },
+      "model": {
+        "primary": "openai/gpt-6-luna@openai:setup-1540e617-f2b4-432b-a746-4cf49606166f",
+        "fallbacks": [
+          "deepseek/deepseek-flash"
+        ]
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-flash",
+            "name": "DeepSeek Flash"
+          }
+        ]
+      }
+    }
+  }
+}

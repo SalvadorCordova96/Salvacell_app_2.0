@@ -1,0 +1,2 @@
+# Preserve migration bytes for SHA-256 verification and database journals.
+backend/drizzle-postgres/*.sql -text

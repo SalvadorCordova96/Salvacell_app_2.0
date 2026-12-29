@@ -1,0 +1,81 @@
+{
+  "id": "salvacel-customer-channel-bridge",
+  "name": "Salvacel Customer Channel Bridge",
+  "activation": {
+    "onStartup": true
+  },
+  "description": "Control de WhatsApp para Salvacel, envío humano aprobado y administración acotada de modelos/proveedores OpenClaw desde el backend autenticado.",
+  "contracts": {
+    "gatewayMethodDispatch": [
+      "authenticated-request"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "channel": {
+        "type": "string",
+        "default": "whatsapp",
+        "description": "Identificador del canal controlado."
+      },
+      "accountIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "default"
+        ],
+        "description": "Cuentas del canal controladas exclusivamente por Salvacel."
+      },
+      "salvacelIngressUrl": {
+        "type": "string",
+        "default": "http://salvacel:8787/api/customer-messaging/channel/events",
+        "description": "Endpoint privado HTTP de Salvacel para eventos normalizados y recibos."
+      },
+      "ingressTokenFile": {
+        "type": "string",
+        "default": "/run/secrets/salvacel_customer_channel_ingress_token",
+        "description": "Archivo secreto UTF-8 (>= 32 caracteres) para autenticar eventos hacia Salvacel."
+      },
+      "sendTokenFile": {
+        "type": "string",
+        "default": "/run/secrets/salvacel_customer_channel_send_token",
+        "description": "Archivo secreto UTF-8 (>= 32 caracteres) para autenticar envíos aprobados desde Salvacel."
+      },
+      "sendRoutePath": {
+        "type": "string",
+        "default": "/api/v1/salvacel/customer-send",
+        "description": "Ruta HTTP acotada montada en OpenClaw Gateway para envíos aprobados."
+      },
+      "statusRoutePath": {
+        "type": "string",
+        "default": "/api/v1/salvacel/bridge-status",
+        "description": "Ruta privada de solo lectura para confirmar los controles anti-respuesta autónoma."
+      },
+      "modelAdminRoutePath": {
+        "type": "string",
+        "default": "/api/v1/salvacel/model-admin",
+        "description": "Ruta privada para catálogo, autenticación y selección de modelos. Solo acepta operaciones permitidas del backend Salvacel."
+      },
+      "customerAgentId": {
+        "type": "string",
+        "default": "salvacel-customer-replies",
+        "description": "Identificador del agente dedicado de atención a clientes. Debe coincidir con OPENCLAW_CUSTOMER_AGENT_ID en Salvacel."
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "minimum": 2000,
+        "maximum": 30000,
+        "default": 10000,
+        "description": "Tiempo límite en milisegundos para reenvío de eventos hacia Salvacel."
+      },
+      "blockAutoReply": {
+        "type": "boolean",
+        "default": true,
+        "description": "Mantener siempre en true: bloquea toda respuesta autónoma del canal WhatsApp de clientes."
+      }
+    }
+  }
+}
