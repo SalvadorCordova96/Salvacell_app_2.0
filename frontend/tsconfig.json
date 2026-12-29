@@ -1,0 +1,111 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/components/*": [
+        "./components/*"
+      ],
+      "@/modules/*": [
+        "./modules/*"
+      ],
+      "@/lib/*": [
+        "./lib/*"
+      ],
+      "@/shared/*": [
+        "./lib/*"
+      ],
+      "@/hooks/*": [
+        "./lib/hooks/*"
+      ],
+      "@/frontend/modules/*": [
+        "./modules/*"
+      ],
+      "@/frontend/components/*": [
+        "./components/*"
+      ],
+      "@/frontend/lib/*": [
+        "./lib/*"
+      ],
+      "@/frontend/*": [
+        "./lib/*"
+      ],
+      "@/*": [
+        "./*"
+      ]
+    },
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts",
+    ".next-migration/types/**/*.ts",
+    ".next-migration/dev/types/**/*.ts",
+    ".next-test-block2/types/**/*.ts",
+    ".next-test-block2/dev/types/**/*.ts",
+    ".next-current/types/**/*.ts",
+    ".next-current/dev/types/**/*.ts",
+    ".next-responsiva-test/types/**/*.ts",
+    ".next-responsiva-test/dev/types/**/*.ts",
+    ".next-responsiva-release/types/**/*.ts",
+    ".next-responsiva-release/dev/types/**/*.ts",
+    ".next-recepcion-print-release/types/**/*.ts",
+    ".next-recepcion-print-release/dev/types/**/*.ts",
+    ".next-recepcion-print-test/types/**/*.ts",
+    ".next-recepcion-print-test/dev/types/**/*.ts",
+    ".next-ticket-grid-release/types/**/*.ts",
+    ".next-ticket-grid-release/dev/types/**/*.ts",
+    ".next-ticket-formato-release/types/**/*.ts",
+    ".next-ticket-formato-release/dev/types/**/*.ts",
+    ".next-tickets-cliente-local/types/**/*.ts",
+    ".next-tickets-cliente-local/dev/types/**/*.ts",
+    ".next-acciones-nueva-orden/types/**/*.ts",
+    ".next-acciones-nueva-orden/dev/types/**/*.ts",
+    ".next-acciones-nueva-orden-release/types/**/*.ts",
+    ".next-acciones-nueva-orden-release/dev/types/**/*.ts",
+    ".next-encabezado-salvacell/types/**/*.ts",
+    ".next-encabezado-salvacell/dev/types/**/*.ts",
+    ".next-ticket-nitidez/types/**/*.ts",
+    ".next-ticket-nitidez/dev/types/**/*.ts",
+    ".next-logo-mono/types/**/*.ts",
+    ".next-logo-mono/dev/types/**/*.ts",
+    ".next-ticket-compartido/types/**/*.ts",
+    ".next-ticket-compartido/dev/types/**/*.ts",
+    ".next-voz-recepcion-release/types/**/*.ts",
+    ".next-voz-recepcion-release/dev/types/**/*.ts",
+    ".next-aviso-whatsapp-release/types/**/*.ts",
+    ".next-aviso-whatsapp-release/dev/types/**/*.ts",
+    ".next-respaldo-manual-release/types/**/*.ts",
+    ".next-respaldo-manual-release/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next-*"
+  ]
+}

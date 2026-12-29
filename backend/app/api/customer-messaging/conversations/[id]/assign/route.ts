@@ -1,0 +1,4 @@
+import { POSTAssignConversation } from "@/backend/http/customer-messaging";
+
+export const dynamic = "force-dynamic";
+export const POST = POSTAssignConversation;

@@ -1,0 +1,22 @@
+import { createWriteStream } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { pipeline } from 'node:stream/promises';
+
+const privateDir = process.argv[2];
+if (!privateDir) throw new Error('Pass an existing private output directory.');
+const stamp = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);
+const output = `${privateDir}/salvacel-${stamp}.dump`;
+const dump = spawn('docker', ['exec', 'salvacel-postgres', 'pg_dump', '-U', 'salvacel', '-d', 'salvacel', '-Fc', '--no-owner', '--no-privileges'], { windowsHide: true });
+let stderr = '';
+dump.stderr.setEncoding('utf8');
+dump.stderr.on('data', chunk => { stderr += chunk; });
+await pipeline(dump.stdout, createWriteStream(output, { flags: 'wx' }));
+const exitCode = await new Promise((resolve, reject) => { dump.once('error', reject); dump.once('close', resolve); });
+if (exitCode !== 0) throw new Error(`pg_dump failed (exit ${exitCode}): ${stderr}`);
+const verify = spawn('docker', ['run', '--rm', '--network', 'none', '--mount', `type=bind,source=${output},target=/backup.dump,readonly`, 'postgres:17.6-bookworm', 'pg_restore', '--list', '/backup.dump'], { windowsHide: true, stdio: 'ignore' });
+const verifyExit = await new Promise((resolve, reject) => { verify.once('error', reject); verify.once('close', resolve); });
+if (verifyExit !== 0) throw new Error(`pg_restore --list failed (exit ${verifyExit}).`);
+const hash = createHash('sha256');
+for await (const chunk of (await import('node:fs')).createReadStream(output)) hash.update(chunk);
+console.log(JSON.stringify({ file: output, sha256: hash.digest('hex'), validation: 'pg_restore --list passed' }));

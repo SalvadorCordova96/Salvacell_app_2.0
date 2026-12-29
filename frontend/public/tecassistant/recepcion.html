@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Nueva orden · TecAssistant</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19252b;background:#f3f6f7;--line:#d8e3e5;--primary:#075e50}
+*{box-sizing:border-box}body{margin:0}main{max-width:960px;margin:auto;padding:28px 16px 48px}
+header{margin-bottom:22px}h1{margin:8px 0 0;font-size:2rem}h2{margin:0 0 12px;font-size:1.16rem}p{margin:.5em 0}
+a{color:var(--primary)}.muted,small{color:#4a5d63}
+section,.device{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+label{display:block;font-weight:600;min-width:0}label input,label select,label textarea{display:block;width:100%;margin-top:4px}
+input,textarea,select,button{font:inherit;border:1px solid #9cabb0;border-radius:7px;padding:8px;color:inherit;background:white;min-width:0}textarea{min-height:64px;resize:vertical}
+button{cursor:pointer;font-weight:650}button:disabled{opacity:.55;cursor:wait}button.primary{background:var(--primary);color:white;border-color:var(--primary)}
+button:hover:not(:disabled){filter:brightness(.94)}:focus-visible{outline:3px solid #148472;outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.row h2,.row h3{margin:0}.row+div{margin-top:10px}
+.repair,.part{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}.part{background:#f7fafb}
+.parts .row{margin-bottom:8px}.repair h3{font-size:1rem}.block{margin-top:12px}.deviceMoney{font-weight:650}
+#notice{min-height:1.5em;color:var(--primary)}#notice.error{color:#a31b1b}
+summary{cursor:pointer;font-weight:650;overflow-wrap:anywhere}.entry{border-top:1px solid var(--line);padding:12px 0}.entry button{margin-top:6px}.detail{white-space:pre-wrap;overflow-wrap:anywhere}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.photos img{max-width:130px;max-height:125px;object-fit:contain;border-radius:5px}
+@media(max-width:570px){.grid{grid-template-columns:1fr}section,.device{padding:12px}main{padding-top:14px}}
+</style>
+<script src="recepcion.js" defer></script>
+</head>
+<body><main>
+<header><a href="/" target="_blank" rel="noopener">Abrir Salvacel</a><h1>Nueva orden · TecAssistant</h1><p class="muted">La orden se guarda directamente en Salvacel.</p></header>
+<form id="form"><fieldset id="editable" style="border:0;padding:0;min-width:0">
+ <section>
+  <h2>Cliente</h2>
+<div class="grid block">
+   <label>Nombre <input name="firstName" required maxlength="100"></label>
+   <label>Apellido <input name="lastName" required maxlength="100"></label>
+   <label>Teléfono de contacto <input name="contact" type="tel" maxlength="35"></label>
+   <label>Teléfono personal <input name="personal" type="tel" maxlength="35"></label>
+  </div>
+ </section>
+ <div id="devices"></div>
+ <button id="addDevice" type="button">+ Agregar equipo</button>
+ <section class="block">
+  <h2>Revisar y guardar</h2>
+  <label>Comentarios de recepción <textarea name="notes" maxlength="2000"></textarea></label>
+  <p id="totals" aria-live="polite"></p>
+  <button class="primary" id="save" type="submit">Guardar en Salvacel</button>
+ </section></fieldset><button id="retry" type="button" hidden>Reintentar</button><p id="notice" role="status"></p><a id="openOrders" href="/?v=orders" target="_blank" rel="noopener" hidden>Ver en Salvacel</a></form>
+
+<template id="deviceTpl">
+ <section class="device">
+  <div class="row"><h2 class="deviceTitle"></h2><button type="button" data-action="removeDevice">Quitar equipo</button></div>
+  <div class="grid block">
+   <label>Tipo de equipo <select name="type"><option value="movil">Celular</option><option value="tablet">Tableta</option><option value="laptop">Laptop</option><option value="otro">Otro</option></select></label>
+   <label>Marca <input name="brand" required maxlength="80"></label>
+   <label>Modelo <input name="model" required maxlength="100"></label>
+   <label>IMEI o serie (opcional) <input name="serial" maxlength="40"></label>
+   <label>Accesorios que se quedan <input name="accessories" maxlength="300"></label>
+   <label>Condición física <textarea name="condition" maxlength="1000"></textarea></label>
+   <label>Fecha prometida <input name="delivery" type="date"></label>
+</div>
+  <div class="repairs block"></div>
+  <button type="button" data-action="addRepair">+ Agregar reparación</button>
+  <div class="grid block">
+   <label>Anticipo (MXN) <input name="deposit" type="number" min="0" max="10000000" step="0.01" inputmode="decimal"></label>
+   <label>Método de pago del anticipo <select name="method" disabled><option value="">Seleccionar</option><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option><option>Otro</option></select></label>
+  </div>
+<p class="deviceMoney"></p>
+ </section>
+</template>
+<template id="repairTpl">
+ <article class="repair">
+  <div class="row"><h3 class="repairTitle"></h3><button type="button" data-action="removeRepair">Quitar reparación</button></div>
+  <div class="grid block">
+   <label>Falla reportada <input name="fault" maxlength="600"></label>
+   <label>Trabajo a realizar <input name="job" required maxlength="150"></label>
+   <label>Precio acordado (MXN) <input name="price" required type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal"></label>
+   <label>Notas del trabajo <input name="repairNotes" maxlength="1000"></label>
+  </div>
+
+ </article>
+</template>
+
+</main></body></html>

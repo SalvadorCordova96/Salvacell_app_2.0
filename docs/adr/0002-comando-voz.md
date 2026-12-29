@@ -1,0 +1,3 @@
+# 0002. Guardar e imprimir una orden de voz con un solo comando
+
+TecAssistant prepara una solicitud con un identificador estable. El comando la abre en la sesión del operador en SalvaCell, sin guardar contraseña ni pasar datos del cliente en la URL. SalvaCell aplica su flujo autenticado de Nueva Recepción y devuelve los folios. Solo entonces se solicita imprimir ambos tickets y, si se indicó, la responsiva. La clave estable evita repetir la orden y el anticipo al reintentar. Si el envío a impresión no se confirma, se conserva el folio y se revisa la cola antes de reimprimir. Las pruebas usan la base restaurada y simulan el envío. Para uso real, el comando requiere habilitación explícita y permanece desactivado hasta que se apruebe la prueba en mostrador.

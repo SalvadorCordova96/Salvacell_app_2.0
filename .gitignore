@@ -1,0 +1,47 @@
+# Dependencies and generated builds
+node_modules/
+.next/
+.next-*/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+__pycache__/
+*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data, logs and local databases
+/data/
+/backend/work/
+/openclaw/state*/
+/openclaw/runtime/
+/openclaw/logs/
+*.log
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+
+# Local archives and checkpoints
+*.zip
+*.bak
+/frontend/_checkpoints/
+/ops/Start-IsolatedCopy.before-*.ps1
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
