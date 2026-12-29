@@ -13,6 +13,8 @@ La instalación original es una fuente de lectura para código y respaldo lógic
 Navegador → frontend loopback → /api por proxy → backend loopback → PostgreSQL restaurado. El backend lee fotografías únicamente de la copia verificada. La conexión final se habilita tras revisar ambas entregas.
 
 ## 8. Persistencia y seguridad
+
+La instalación inicial utiliza un comando local independiente que verifica el manifiesto de migraciones y exige una base vacía. El esquema, el diario y el primer administrador se confirman juntos. El servidor no ejecuta el instalador al arrancar. El procedimiento operativo está en [Instalación desde cero](installation.md) y la decisión en [ADR-0003](adr/0003-instalacion-base-vacia.md).
 Datos reales respaldados fuera del repositorio en carpeta privada. PostgreSQL nuevo con credenciales de prueba independientes, red propia y puerto loopback. Las cuentas ficticias de prueba y sus mutaciones existen solo en la copia. Integraciones y tareas automáticas permanecen desactivadas. La identidad del servidor y el almacenamiento se comprueban antes de cualquier escritura.
 
 ## 11. Riesgos y pendientes

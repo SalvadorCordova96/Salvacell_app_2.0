@@ -1,4 +1,5 @@
 import { createHash, randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
+import type { PoolClient } from "pg";
 import { getDatabase } from "@/db";
 import { ACTION_PERMISSIONS, hasAnyPermission } from "@/shared/access";
 
@@ -345,20 +346,21 @@ export async function POSTUsers(request: Request) {
   }
 }
 
-export async function bootstrapFirstAdmin(usernameValue: string, displayNameValue: string, passwordValue: string) {
+export async function createFirstAdminInTransaction(client: PoolClient, usernameValue: string, displayNameValue: string, passwordValue: string) {
   const user = username(usernameValue), displayName = text(displayNameValue, "Nombre", 80, true), secret = password(passwordValue);
   const encoded = await hashPassword(secret);
-  const database = getDatabase();
   const now = new Date().toISOString();
-  return database.transaction(async (client) => {
-    await client.query("LOCK TABLE users IN EXCLUSIVE MODE");
-    const count = await client.query<{ count: string }>(`SELECT count(*)::text AS count FROM users`);
-    if (Number(count.rows[0]?.count || 0) > 0) throw new AuthError("Ya existe una cuenta; el alta inicial se cerró.", 409);
-    const role = await client.query<{ id: number }>(`SELECT id FROM roles WHERE key='administrador' AND active=1`);
-    if (!role.rows[0]) throw new AuthError("No se encontró el rol administrador.", 503);
-    const result = await client.query<{ id: number }>(`INSERT INTO users (username,display_name,password_hash,password_salt,role_id,active,created_at,updated_at)
-      VALUES ($1,$2,$3,$4,$5,1,$6,$6) RETURNING id`, [user, displayName, encoded.hash, encoded.salt, role.rows[0].id, now]);
-    return Number(result.rows[0].id);
-  });
+  await client.query("LOCK TABLE users IN EXCLUSIVE MODE");
+  const count = await client.query<{ count: string }>("SELECT count(*)::text AS count FROM users");
+  if (Number(count.rows[0]?.count || 0) > 0) throw new AuthError("Ya existe una cuenta; el alta inicial se cerró.", 409);
+  const role = await client.query<{ id: number }>("SELECT id FROM roles WHERE key='administrador' AND active=1");
+  if (!role.rows[0]) throw new AuthError("No se encontró el rol administrador.", 503);
+  const result = await client.query<{ id: number }>(`INSERT INTO users (username,display_name,password_hash,password_salt,role_id,active,created_at,updated_at)
+    VALUES ($1,$2,$3,$4,$5,1,$6,$6) RETURNING id`, [user, displayName, encoded.hash, encoded.salt, role.rows[0].id, now]);
+  return Number(result.rows[0].id);
+}
+
+export async function bootstrapFirstAdmin(usernameValue: string, displayNameValue: string, passwordValue: string) {
+  return getDatabase().transaction(client => createFirstAdminInTransaction(client, usernameValue, displayNameValue, passwordValue));
 }
 
